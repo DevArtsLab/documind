@@ -10,7 +10,7 @@ spring:
 
 documind:
   openai:
-    model: gpt-4o-mini
+    model: ${OPENAI_MODEL}
   embedding:
     use-local: true
 
