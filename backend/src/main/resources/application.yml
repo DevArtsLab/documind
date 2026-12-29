@@ -3,8 +3,8 @@ spring:
     name: documind-api
   servlet:
     multipart:
-      max-file-size: 50MB
-      max-request-size: 50MB
+      max-file-size: 8MB
+      max-request-size: 8MB
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:documind}
     username: ${DB_USERNAME:documind}
