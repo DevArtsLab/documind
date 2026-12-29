@@ -65,9 +65,17 @@ export function DocumentUpload({ onUploadComplete }: DocumentUploadProps) {
 
   return (
     <div className="space-y-4">
-      <div
+      <input
+        ref={fileInputRef}
+        type="file"
+        className="hidden"
+        accept=".pdf,.txt,.md,.doc,.docx"
+        onChange={handleFileSelect}
+      />
+      <button
+        type="button"
         className={cn(
-          'border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer',
+          'w-full border-2 border-dashed rounded-lg p-8 text-center transition-colors cursor-pointer',
           isDragging
             ? 'border-blue-500 bg-blue-50'
             : 'border-gray-300 hover:border-gray-400',
@@ -78,21 +86,14 @@ export function DocumentUpload({ onUploadComplete }: DocumentUploadProps) {
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
       >
-        <input
-          ref={fileInputRef}
-          type="file"
-          className="hidden"
-          accept=".pdf,.txt,.md,.doc,.docx"
-          onChange={handleFileSelect}
-        />
         <Upload className="w-12 h-12 mx-auto text-gray-400 mb-4" />
         <p className="text-gray-600 mb-2">
           Drag and drop a file here, or click to select
         </p>
         <p className="text-sm text-gray-400">
-          Supports PDF, TXT, MD files up to 50MB
+          Supports PDF, TXT, MD files up to 8MB
         </p>
-      </div>
+      </button>
 
       {selectedFile && (
         <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
@@ -118,7 +119,7 @@ export function DocumentUpload({ onUploadComplete }: DocumentUploadProps) {
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                handleUpload();
+                void handleUpload();
               }}
               disabled={isUploading}
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2"

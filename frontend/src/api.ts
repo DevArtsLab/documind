@@ -2,6 +2,13 @@ import type { Document, AnswerResponse } from './types';
 
 const API_BASE = '/api';
 
+function requireUuid(value: string, label: string): string {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+        throw new Error(`Invalid ${label}`);
+    }
+    return value;
+}
+
 export async function uploadDocument(file: File): Promise<Document> {
     const formData = new FormData();
     formData.append('file', file);
@@ -27,7 +34,7 @@ export async function getDocuments(): Promise<Document[]> {
 }
 
 export async function getDocument(id: string): Promise<Document> {
-    const response = await fetch(`${API_BASE}/documents/${id}`);
+    const response = await fetch(`${API_BASE}/documents/${requireUuid(id, 'document id')}`);
     if (!response.ok) {
         throw new Error('Failed to fetch document');
     }
@@ -35,7 +42,7 @@ export async function getDocument(id: string): Promise<Document> {
 }
 
 export async function deleteDocument(id: string): Promise<void> {
-    const response = await fetch(`${API_BASE}/documents/${id}`, {
+    const response = await fetch(`${API_BASE}/documents/${requireUuid(id, 'document id')}`, {
         method: 'DELETE',
     });
     if (!response.ok) {
@@ -63,7 +70,7 @@ export async function askQuestion(
 }
 
 export async function clearChatHistory(sessionId: string): Promise<void> {
-    const response = await fetch(`${API_BASE}/qa/history/${sessionId}`, {
+    const response = await fetch(`${API_BASE}/qa/history/${requireUuid(sessionId, 'session id')}`, {
         method: 'DELETE',
     });
     if (!response.ok) {

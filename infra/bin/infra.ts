@@ -5,7 +5,7 @@ import { DocuMindStack } from '../lib/documind-stack';
 
 const app = new cdk.App();
 
-new DocuMindStack(app, 'DocuMindStack', {
+const stack = new DocuMindStack(app, 'DocuMindStack', {
     env: {
         account: process.env.CDK_DEFAULT_ACCOUNT,
         region: process.env.CDK_DEFAULT_REGION || 'us-east-1',
@@ -13,4 +13,5 @@ new DocuMindStack(app, 'DocuMindStack', {
     description: 'DocuMind - AI Document Q&A Service Infrastructure',
 });
 
+cdk.Tags.of(stack).add('Project', 'DocuMind');
 app.synth();

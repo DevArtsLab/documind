@@ -4,7 +4,7 @@ WORKDIR /app
 
 # Copy pom.xml and download dependencies
 COPY pom.xml ./
-RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends maven && rm -rf /var/lib/apt/lists/*
 RUN mvn dependency:go-offline -B
 
 # Copy source code

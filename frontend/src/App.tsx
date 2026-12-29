@@ -21,7 +21,7 @@ function App() {
   };
 
   useEffect(() => {
-    fetchDocuments();
+    void fetchDocuments();
   }, []);
 
   useEffect(() => {

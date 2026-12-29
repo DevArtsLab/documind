@@ -27,6 +27,8 @@ export class DocuMindStack extends cdk.Stack {
             bucketName: `documind-documents-${this.account}-${this.region}`,
             removalPolicy: cdk.RemovalPolicy.DESTROY,
             autoDeleteObjects: true,
+            enforceSSL: true,
+            versioned: true,
             cors: [
                 {
                     allowedMethods: [s3.HttpMethods.GET, s3.HttpMethods.PUT, s3.HttpMethods.POST],
@@ -41,6 +43,8 @@ export class DocuMindStack extends cdk.Stack {
             bucketName: `documind-frontend-${this.account}-${this.region}`,
             removalPolicy: cdk.RemovalPolicy.DESTROY,
             autoDeleteObjects: true,
+            enforceSSL: true,
+            versioned: true,
             blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
         });
 
@@ -77,6 +81,7 @@ export class DocuMindStack extends cdk.Stack {
             multiAz: false,
             allocatedStorage: 20,
             maxAllocatedStorage: 100,
+            storageEncrypted: true,
             removalPolicy: cdk.RemovalPolicy.DESTROY,
             deletionProtection: false,
         });
