@@ -187,10 +187,10 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: ^2.118.0
-        version: 2.233.0(constructs@10.4.4)
+        version: 2.233.0(constructs@10.8.1)
       constructs:
         specifier: ^10.3.0
-        version: 10.4.4
+        version: 10.8.1
       source-map-support:
         specifier: ^0.5.21
         version: 0.5.21
@@ -249,8 +249,8 @@ packages:
   buffer-from@1.1.2:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
 
-  constructs@10.4.4:
-    resolution: {integrity: sha512-lP0qC1oViYf1cutHo9/KQ8QL637f/W29tDmv/6sy35F5zs+MD9f66nbAAIjicwc7fwyuF3rkg6PhZh4sfvWIpA==}
+  constructs@10.8.1:
+    resolution: {integrity: sha512-98yGXYyhePqPYh3cYu8nzBERmAhC0DONe3UD03okK0nehZ7hYP4wgZuf02a04+uOWxnTJ5Rpp5m0GRNpwyLGGA==}
 
   source-map-support@0.5.21:
     resolution: {integrity: sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==}
@@ -279,18 +279,18 @@ snapshots:
     dependencies:
       undici-types: 6.21.0
 
-  aws-cdk-lib@2.233.0(constructs@10.4.4):
+  aws-cdk-lib@2.233.0(constructs@10.8.1):
     dependencies:
       '@aws-cdk/asset-awscli-v1': 2.2.242
       '@aws-cdk/asset-node-proxy-agent-v6': 2.1.0
       '@aws-cdk/cloud-assembly-schema': 48.20.0
-      constructs: 10.4.4
+      constructs: 10.8.1
 
   aws-cdk@2.1152.0: {}
 
   buffer-from@1.1.2: {}
 
-  constructs@10.4.4: {}
+  constructs@10.8.1: {}
 
   source-map-support@0.5.21:
     dependencies:
