@@ -229,7 +229,8 @@ Access the app at **http://localhost:5173**
 
 | Variable | Description | Required | Default |
 |----------|-------------|----------|--------|
-| `OPENAI_API_KEY` | OpenAI API key for GPT-4o-mini | Yes | - |
+| `OPENAI_API_KEY` | OpenAI API key | Yes | - |
+| `OPENAI_MODEL` | OpenAI chat model | Yes | - |
 | `SPRING_DATASOURCE_URL` | PostgreSQL connection URL | No | `jdbc:postgresql://localhost:5432/documind` |
 | `SPRING_DATASOURCE_USERNAME` | Database username | No | `documind` |
 | `SPRING_DATASOURCE_PASSWORD` | Database password | No | `documind` |
@@ -237,6 +238,7 @@ Access the app at **http://localhost:5173**
 **Local Development:** Create `backend/.env`:
 ```
 OPENAI_API_KEY=sk-your-key-here
+OPENAI_MODEL=<openai-model>
 ```
 
 **AWS Deployment:** Store in Secrets Manager (see [Post-Deploy](#post-deploy-configure-openai-key)).
